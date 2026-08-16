@@ -47,6 +47,14 @@ export default function Sidebar({ states, setters }) {
     lightAngle,
     lightTilt,
     transparentBg,
+    effectsEnabled,
+    bloom,
+    godRays,
+    chromaticAberration,
+    vignette,
+    contactShadows,
+    stars,
+    sparkles,
   } = states
   const {
     setText,
@@ -98,6 +106,14 @@ export default function Sidebar({ states, setters }) {
     setLayeredStrokeOffsetX,
     setLayeredStrokeOffsetY,
     setTransparentBg,
+    setEffectsEnabled,
+    setBloom,
+    setGodRays,
+    setChromaticAberration,
+    setVignette,
+    setContactShadows,
+    setStars,
+    setSparkles,
   } = setters
 
   return (
@@ -583,6 +599,57 @@ export default function Sidebar({ states, setters }) {
             <input type="file" accept=".exr" onChange={handleEnvUpload} />
           </div>
         )}
+      </div>
+
+      <div className="control-group">
+        <div className="slider-header">Visual Effects</div>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={effectsEnabled}
+            onChange={(e) => setEffectsEnabled(e.target.checked)}
+          />
+          Enable Post-Processing
+        </label>
+        {effectsEnabled && (
+          <>
+            <label className="toggle" style={{ marginTop: 4 }}>
+              <input type="checkbox" checked={bloom} onChange={(e) => setBloom(e.target.checked)} />
+              Bloom (Glow)
+            </label>
+            <label className="toggle" style={{ marginTop: 4 }}>
+              <input type="checkbox" checked={godRays} onChange={(e) => setGodRays(e.target.checked)} />
+              God Rays
+            </label>
+            <label className="toggle" style={{ marginTop: 4 }}>
+              <input
+                type="checkbox"
+                checked={chromaticAberration}
+                onChange={(e) => setChromaticAberration(e.target.checked)}
+              />
+              Chromatic Aberration
+            </label>
+            <label className="toggle" style={{ marginTop: 4 }}>
+              <input type="checkbox" checked={vignette} onChange={(e) => setVignette(e.target.checked)} />
+              Vignette
+            </label>
+          </>
+        )}
+        <div className="slider-header" style={{ marginTop: 12 }}>
+          Scene Decor
+        </div>
+        <label className="toggle" style={{ marginTop: 4 }}>
+          <input type="checkbox" checked={contactShadows} onChange={(e) => setContactShadows(e.target.checked)} />
+          Contact Shadows
+        </label>
+        <label className="toggle" style={{ marginTop: 4 }}>
+          <input type="checkbox" checked={stars} onChange={(e) => setStars(e.target.checked)} />
+          Stars Background
+        </label>
+        <label className="toggle" style={{ marginTop: 4 }}>
+          <input type="checkbox" checked={sparkles} onChange={(e) => setSparkles(e.target.checked)} />
+          Sparkles
+        </label>
       </div>
 
       <div className="control-group">

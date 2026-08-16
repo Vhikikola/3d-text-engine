@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import SplashScreen from './components/SplashScreen.jsx'
 import TextEngine from './components/TextEngine.jsx'
-import AIGenerator from './components/AIGenerator.jsx'
+import ComingSoon from './components/ComingSoon.jsx'
 
 export default function App() {
   const [tab, setTab] = useState('text')
@@ -62,11 +62,11 @@ export default function App() {
             transition: 'all 0.2s',
           }}
         >
-          AI 3D Generator (Vanilla Three.js)
+          AI 3D Generator (Coming Soon)
         </button>
       </div>
       <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-        {tab === 'text' ? <TextEngine /> : <AIGenerator />}
+        {tab === 'text' ? <TextEngine /> : <ComingSoon />}
       </div>
     </div>
   )

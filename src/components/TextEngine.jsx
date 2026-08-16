@@ -12,6 +12,7 @@ import ResponsiveScale from './ResponsiveScale.jsx'
 import RecordButton from './RecordButton.jsx'
 import MatcapMaterial from './MatcapMaterial.jsx'
 import PBRMaterial from './PBRMaterial.jsx'
+import VisualEffects from './Effects.jsx'
 import { TEXTURES } from '../lib/textures.js'
 import { exportHighResImage } from '../lib/exportImage.js'
 
@@ -69,6 +70,14 @@ export default function TextEngine() {
   const [lightAngle, setLightAngle] = useState(0.5)
   const [lightTilt, setLightTilt] = useState(10)
   const [isExporting, setIsExporting] = useState(false)
+  const [effectsEnabled, setEffectsEnabled] = useState(true)
+  const [bloom, setBloom] = useState(true)
+  const [godRays, setGodRays] = useState(false)
+  const [chromaticAberration, setChromaticAberration] = useState(false)
+  const [vignette, setVignette] = useState(true)
+  const [contactShadows, setContactShadows] = useState(true)
+  const [stars, setStars] = useState(false)
+  const [sparkles, setSparkles] = useState(false)
 
   const textMeshRef = useRef(null)
   const glRef = useRef(null)
@@ -399,6 +408,14 @@ export default function TextEngine() {
     lightAngle,
     lightTilt,
     transparentBg,
+    effectsEnabled,
+    bloom,
+    godRays,
+    chromaticAberration,
+    vignette,
+    contactShadows,
+    stars,
+    sparkles,
   }
 
   const setters = {
@@ -452,6 +469,14 @@ export default function TextEngine() {
     setLayeredStrokeOffsetY,
     setMatcapIndex,
     setTransparentBg,
+    setEffectsEnabled,
+    setBloom,
+    setGodRays,
+    setChromaticAberration,
+    setVignette,
+    setContactShadows,
+    setStars,
+    setSparkles,
   }
 
   const fontKey = typeof fontData === 'string' ? fontData : 'custom'
@@ -664,6 +689,19 @@ export default function TextEngine() {
             autoRotate={autoRotate}
             autoRotateSpeed={2}
             rotateSpeed={0.5}
+          />
+          <VisualEffects
+            enabled={effectsEnabled}
+            bloom={bloom}
+            godRays={godRays}
+            chromaticAberration={chromaticAberration}
+            vignette={vignette}
+            contactShadows={contactShadows}
+            stars={stars}
+            sparkles={sparkles}
+            lightPosition={lightPosition}
+            lightAngle={lightAngle}
+            lightTilt={lightTilt}
           />
           <RecordButton />
         </Canvas>
