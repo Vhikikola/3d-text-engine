@@ -15,6 +15,7 @@ import PBRMaterial from './PBRMaterial.jsx'
 import VisualEffects from './Effects.jsx'
 import { TEXTURES } from '../lib/textures.js'
 import { exportHighResImage } from '../lib/exportImage.js'
+import { setController, stateFromURL, syncURL } from '../lib/controller.js'
 
 const FALLBACK_FONT = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json'
 const GOTHIC_FONT = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/optimer_bold.typeface.json'
@@ -479,6 +480,31 @@ export default function TextEngine() {
     setSparkles,
   }
 
+  // Expose an AI / remote-control API + listen on a BroadcastChannel.
+  useEffect(() => {
+    setController(setters)
+  }, [setters])
+
+  // Apply URL params (e.g. ?text=HELLO&size=14) on first load.
+  useEffect(() => {
+    const patch = stateFromURL()
+    const keys = Object.keys(patch)
+    if (keys.length > 0) {
+      for (const [key, value] of Object.entries(patch)) {
+        const setter = setters[`set${key.charAt(0).toUpperCase()}${key.slice(1)}`]
+        if (typeof setter === 'function') setter(value)
+      }
+      if (patch.bgColor) document.body.style.background = patch.bgColor
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Keep the URL in sync so a generated state can be shared / re-requested.
+  useEffect(() => {
+    syncURL(states)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [states])
+
   const fontKey = typeof fontData === 'string' ? fontData : 'custom'
 
   return (
@@ -556,8 +582,12 @@ export default function TextEngine() {
         >
           {!transparentBg && <color attach="background" args={[bgColor]} />}
           <Suspense fallback={<LoadingIndicator />}>
-            {envPreset === 'custom' && customEnvMap ? (
-              <Environment map={customEnvMap} environmentIntensity={envIntensity} />
+            {envPreset === 'custom' ? (
+              customEnvMap ? (
+                <Environment map={customEnvMap} environmentIntensity={envIntensity} />
+              ) : (
+                <Environment preset="studio" environmentIntensity={envIntensity} />
+              )
             ) : envPreset === 'favorite' ? (
               <Environment files="/favorite.exr" environmentIntensity={envIntensity} />
             ) : (
