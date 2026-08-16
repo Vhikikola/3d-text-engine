@@ -1,7 +1,7 @@
 import { useState, useRef, useMemo, useEffect, useCallback, Suspense } from 'react'
 import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
-import { Text3D, OrbitControls, Bounds, Environment, Float, Outlines, MeshTransmissionMaterial } from '@react-three/drei'
+import { Text3D, OrbitControls, Bounds, Environment, Center, Outlines, MeshTransmissionMaterial } from '@react-three/drei'
 import { TTFLoader } from 'three/examples/jsm/loaders/TTFLoader.js'
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
@@ -129,8 +129,10 @@ export default function TextEngine() {
     texture.needsUpdate = true
   }, [useGradient, gradientStart, gradientEnd, gradientType, gradientScale, gradientAngle, gradientTexture])
 
-  const applyUVs = useCallback((geometry) => {
-    if (!geometry || !geometry.attributes.position) return
+  const applyUVs = useCallback((mesh) => {
+    if (!mesh || !mesh.geometry) return
+    const geometry = mesh.geometry
+    if (!geometry.attributes.position) return
     geometry.computeBoundingBox()
     const { min, max } = geometry.boundingBox
     const size = new THREE.Vector3().subVectors(max, min)
@@ -538,7 +540,7 @@ export default function TextEngine() {
             )}
             <Bounds fit clip observe margin={1.2}>
               <ResponsiveScale>
-                <Float>
+                <Center>
                   {hasVisibleText ? (
                     <group>
                       <FontErrorBoundary key={fontKey}>
@@ -649,7 +651,7 @@ export default function TextEngine() {
                       <meshBasicMaterial />
                     </mesh>
                   )}
-                </Float>
+                </Center>
               </ResponsiveScale>
             </Bounds>
           </Suspense>
